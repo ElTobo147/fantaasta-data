@@ -150,6 +150,11 @@ for i, (key, e) in enumerate(espn.items(), start=1):
       2,
   )
 
+  # Calcolo prezzo medio d'asta realistico (base 500 cr)
+  score = max(0.0, (fm - 5.8)) ** 2.2
+  role_mult = {"A": 22.0, "C": 11.5, "D": 7.5, "P": 9.0}.get(role, 8.0)
+  avg_price = max(1, min(160, round(1 + score * role_mult)))
+
   output.append({
       "id": i,
       "name": e["name"],
@@ -162,6 +167,7 @@ for i, (key, e) in enumerate(espn.items(), start=1):
       "xa": xa,
       "apps": apps,
       "fm": fm,
+      "avg_price": avg_price,
   })
 
 with open("giocatori.json", "w", encoding="utf-8") as f:
